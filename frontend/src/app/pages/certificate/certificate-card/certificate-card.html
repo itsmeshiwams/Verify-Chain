@@ -1,0 +1,58 @@
+<div class="certificate-card">
+  <div class="logo-section">
+    <span class="badge">Verified</span>
+    <img src="https://portal.tu.edu.np/medias/TULogoTIF-2_2024_04_21_11_26_49.jpg" alt="Logo" class="logo-img">
+  </div>
+
+  <div class="content-section">
+    <h3 class="certificate-title">{{ certificate.title }}</h3>
+
+    <div class="info-grid d-flex flex-row flex-wrap align-items-center justify-content-between gap-3">
+      <div class="info-item d-flex align-items-center">
+        <div class="info-icon d-flex align-items-center justify-content-center me-2">
+          <i class="bi bi-person-circle"></i>
+        </div>
+        <div class="info-content">
+          <div class="info-label">STUDENT NAME</div>
+          <div class="info-value">{{ certificate.userName }}</div>
+        </div>
+      </div>
+
+      <div class="info-item d-flex align-items-center">
+        <div class="info-icon d-flex align-items-center justify-content-center me-2">
+          <i class="bi bi-hash"></i>
+        </div>
+        <div class="info-content">
+          <div class="info-label">User ID</div>
+          <div class="info-value">{{ certificate.userID }}</div>
+        </div>
+      </div>
+
+      <div class="info-item d-flex align-items-center">
+        <div class="info-icon d-flex align-items-center justify-content-center me-2">
+          <i class="bi bi-calendar-event"></i>
+        </div>
+        <div class="info-content">
+          <div class="info-label">ISSUED DATE</div>
+          <div class="info-value">{{ certificate.issuedAt | date:'mediumDate' }}</div>
+
+        </div>
+      </div>
+    </div>
+
+
+    <div class="action-buttons horizontal-row">
+      <button class="action-btn view-btn flex-9" [routerLink]="['/dashboard/certificate',certificate.id]"  >
+        <i class="bi bi-eye"></i>
+        View Certificate
+      </button>
+      <button class="action-btn delete-btn flex-3">
+        <i class="bi bi-trash"></i>
+        Delete
+      </button>
+    </div>
+
+
+
+  </div>
+</div>

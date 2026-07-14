@@ -1,0 +1,115 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 class="dialog-title">
+      <span class="material-icons">school</span>
+      {{ isEdit ? 'Edit Course' : 'Create Course' }}
+    </h2>
+  </div>
+
+  <form [formGroup]="courseForm" (ngSubmit)="onSave()">
+    <div class="dialog-content">
+      <div class="form-group">
+        <label class="form-label">Course Name</label>
+        <div class="input-container">
+          <input
+            type="text"
+            class="form-input"
+            formControlName="courseName"
+            placeholder="Enter course name"
+            autocomplete="off"
+            [ngClass]="{
+              error: courseForm.controls['courseName'].invalid && courseForm.controls['courseName'].touched
+            }"
+          />
+        </div>
+        <div
+          class="error-message"
+          *ngIf="courseForm.controls['courseName'].invalid && courseForm.controls['courseName'].touched"
+        >
+          <span class="material-icons">error_outline</span>
+          Name is required (max 100 chars)
+        </div>
+      </div>
+      <div class="row">
+        <div class="form-group col-6">
+          <label class="form-label">Credit Hours</label>
+          <div class="input-container">
+            <input
+              type="number"
+              step="0.01"
+              class="form-input"
+              formControlName="creditHours"
+              placeholder="3.5"
+              autocomplete="off"
+              [ngClass]="{
+              error: courseForm.controls['creditHours'].invalid && courseForm.controls['creditHours'].touched
+            }"
+            />
+          </div>
+          <div
+            class="error-message"
+            *ngIf="courseForm.controls['creditHours'].invalid && courseForm.controls['creditHours'].touched"
+          >
+            <span class="material-icons">error_outline</span>
+            Name is required (max 100 chars)
+          </div>
+        </div>
+        <div class="form-group col-6">
+          <label class="form-label">Credit Points</label>
+          <div class="input-container">
+            <input
+              type="number"
+              step="0.01"
+              class="form-input"
+              formControlName="creditPoint"
+              placeholder="4"
+              autocomplete="off"
+              [ngClass]="{
+              error: courseForm.controls['creditPoint'].invalid && courseForm.controls['creditPoint'].touched
+            }"
+            />
+          </div>
+          <div
+            class="error-message"
+            *ngIf="courseForm.controls['creditPoint'].invalid && courseForm.controls['creditPoint'].touched"
+          >
+            <span class="material-icons">error_outline</span>
+            Name is required (max 100 chars)
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Course Description</label>
+        <div class="input-container">
+          <textarea
+            class="form-input"
+            formControlName="courseDescription"
+            placeholder="Enter course description"
+            rows="4"
+            [ngClass]="{
+              error: courseForm.controls['courseDescription'].invalid && courseForm.controls['courseDescription'].touched
+            }"
+          ></textarea>
+        </div>
+        <div
+          class="error-message"
+          *ngIf="courseForm.controls['courseDescription'].invalid && courseForm.controls['courseDescription'].touched"
+        >
+          <span class="material-icons">error_outline</span>
+          Description is required (max 500 chars)
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-cancel" (click)="onCancel()">
+        Cancel
+      </button>
+      <button type="submit" class="btn btn-save" [disabled]="courseForm.invalid">
+        <span class="material-icons">save</span>
+        Save
+      </button>
+    </div>
+  </form>
+</div>

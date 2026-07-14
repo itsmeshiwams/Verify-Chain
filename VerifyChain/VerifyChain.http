@@ -1,0 +1,6 @@
+@VerifyChain_HostAddress = http://localhost:5188
+
+GET {{VerifyChain_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

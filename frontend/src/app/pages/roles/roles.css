@@ -1,0 +1,196 @@
+/* Use Inter locally for this component only (avoid global *) */
+.roles-container {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  max-width: 1200px;
+  width: 100%;
+
+}
+
+/* Header */
+.roles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(226,232,240,0.6);
+  background: transparent; /* header card look comes from container */
+}
+
+.roles-title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 700;
+  font-size: 1.7rem;
+  color: #1e293b;
+  margin: 0;
+}
+
+
+
+
+.header-icon {
+  color: #3b82f6;
+  font-size: 2rem;
+}
+
+/* Create button (Material button is fine — these rules add styling when using plain button or mat-button) */
+.create-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  color: #ffffff;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(37,99,235,0.18);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.create-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(37,99,235,0.2); }
+
+/* Grid */
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Card */
+.role-card, mat-card.role-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(226,232,240,0.6);
+  box-shadow: 0 6px 18px rgba(15,23,42,0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.role-card:hover, mat-card.role-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(15,23,42,0.09);
+}
+
+/* Card header */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.2rem 1.2rem 0.8rem;
+}
+
+.role-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+
+/* Role info */
+.role-info { flex: 1; min-width: 0; }
+.role-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.role-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #f8fafc;
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+/* Card content */
+.card-content, mat-card-content.card-content {
+  padding: 0 1.2rem 1rem;
+  flex: 1;
+}
+.role-description {
+  color: #64748b;
+  line-height: 1.5;
+  font-size: 0.92rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+
+/* Card footer / actions */
+.card-footer, mat-card-actions.card-footer {
+  padding: 1rem 1.2rem;
+  background-color: #fafbfc;
+  border-top: 1px solid rgba(226,232,240,0.6);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+}
+
+/* Buttons inside actions (supporting mat-button and plain button) */
+.action-btn, button.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  background: #ffffff;
+  border: 1.2px solid transparent;
+  cursor: pointer;
+  transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+}
+
+/* variants */
+.edit-btn {
+  color: #059669;
+  border-color: #10b981;
+  background: #ffffff;
+}
+.edit-btn:hover { background: #f0fdf4; transform: translateY(-2px); }
+
+.delete-btn {
+  color: #dc2626;
+  border-color: #ef4444;
+  background: #ffffff;
+}
+.delete-btn:hover { background: #fff5f5; transform: translateY(-2px); }
+
+
+
+/* Responsive */
+@media (max-width: 900px) {
+  .roles-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+}
+@media (max-width: 768px) {
+  .roles-header { flex-direction: column; align-items: flex-start; gap: 1rem; padding-bottom: .8rem; }
+  .card-footer, mat-card-actions.card-footer { justify-content: stretch; gap: 0.5rem; }
+  .action-btn { flex: 1; justify-content: center; }
+}
+@media (max-width: 480px) {
+  .roles-container { padding: 1.2rem; border-radius: 14px; }
+  .card-header { padding: 1rem 1rem 0.6rem; }
+  .card-content { padding: 0 1rem 0.8rem; }
+  .card-footer { padding: 0.8rem 1rem; }
+}

@@ -1,0 +1,115 @@
+
+<!-- Animated background elements -->
+<ul class="bg-bubbles">
+  <li></li>
+  <li></li>
+  <li></li>
+  <li></li>
+  <li></li>
+  <li></li>
+  <li></li>
+  <li></li>
+  <li></li>
+  <li></li>
+</ul>
+
+<div class="login-page-container">
+  <div class="login-card">
+
+    <!-- Header Section with Logo and Title -->
+    <div class="login-header">
+      <i class="bi bi-patch-check-fill logo-icon"></i>
+      <h2>Welcome Back</h2>
+      <p>Sign in to access your VerifyChain dashboard.</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" method="post" >
+      <!-- Email Address Field -->
+      <div class="form-floating">
+        <div class="email-container">
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            name="Email"
+            [(ngModel)]="email"
+            placeholder="email"
+            autocomplete="current-password">
+
+          <label for="email">Email</label>
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-floating">
+        <div class="password-container">
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="Password"
+            [(ngModel)]="password"
+            placeholder="Password"
+            autocomplete="current-password">
+          <label for="password">Password</label>
+        </div>
+      </div>
+
+      <!-- Forgot Password Link -->
+      <a href="#" class="forgot-password">Forgot Password?</a>
+
+      <!-- Submit Button -->
+      <div class="d-grid">
+        <button type="submit" class="btn" id="loginButton">
+          Sign In
+        </button>
+      </div>
+    </form>
+
+    <div class="divider">Or</div>
+
+
+    <!-- Footer section to link to Sign Up page -->
+    <div class="login-footer">
+      Don't have an account? <a href="#">Sign Up</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Toggle password visibility
+  const togglePassword = document.querySelector('#togglePassword');
+  const password = document.querySelector('#password');
+
+  togglePassword.addEventListener('click', function () {
+    // Toggle the type attribute
+    const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+    password.setAttribute('type', type);
+
+    // Toggle the icon
+    this.querySelector('i').classList.toggle('bi-eye');
+    this.querySelector('i').classList.toggle('bi-eye-slash');
+  });
+
+  // Simulate form submission
+  const loginButton = document.querySelector('#loginButton');
+  const loginForm = document.querySelector('form');
+
+  loginForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Show loading state
+    loginButton.classList.add('loading');
+    loginButton.textContent = '';
+
+    // Simulate API call
+    setTimeout(function() {
+      loginButton.classList.remove('loading');
+      loginButton.textContent = 'Sign In';
+
+      // Here you would typically handle form submission
+      alert('Login functionality would be implemented here.');
+    }, 2000);
+  });
+</script>

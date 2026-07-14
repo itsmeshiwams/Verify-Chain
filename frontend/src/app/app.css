@@ -1,0 +1,6 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 140px); /* Adjust 140px based on your navbar and footer height */
+  padding: 2rem 1rem;
+}

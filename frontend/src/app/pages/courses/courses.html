@@ -1,0 +1,22 @@
+<div class="courses-container">
+  <div class="header bg-white">
+    <h2>Courses</h2>
+    <button class="add-btn" (click)="createCourse()">
+      <i class="bi bi-plus-lg"></i> Add Course
+    </button>
+  </div>
+
+  <ag-grid-angular
+    #agGrid
+    class="ag-theme-alpine"
+    [rowData]="rowData"
+    [columnDefs]="columnDefs"
+    [defaultColDef]="defaultColDef"
+    [gridOptions]="gridOptions"
+    (cellClicked)="onCellClicked($event)"
+    [rowHeight]="50"
+    [domLayout]="'normal'"
+    style="width: 100%; height: 700px !important;"
+  >
+  </ag-grid-angular>
+</div>

@@ -1,0 +1,130 @@
+
+<div class="transcript-container">
+  <div class="header">
+    <div class="logo-container">
+      <div class="logo rounded-circle overflow-hidden mt-5">
+        <img src="https://images.seeklogo.com/logo-png/39/1/tribhuvan-university-tu-logo-png_seeklogo-393475.png" alt="logo" height="150px">
+      </div>
+      <div class="logo-text text-center mx-auto">
+        <h1>Tribhuvan University</h1>
+        <h2>Office of the Controller of Examinations</h2>
+        <p>Kathmandu, Nepal</p>
+      </div>
+    </div>
+
+    <div class="main-title">Academic Transcript</div>
+  </div>
+
+  <div class="content">
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">Student's Name:</span>
+        <span class="info-value">{{ certificate.userName }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Regd. #:</span>
+        <span class="info-value">{{ certificate.id }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">College:</span>
+        <span class="info-value">{{ certificate.issuerName }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Institute/Faculty:</span>
+        <span class="info-value">Science</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Examination:</span>
+        <span class="info-value">Bachelor's of Computer Science And Information Technology</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Course Duration:</span>
+        <span class="info-value">4 Academic Years</span>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+      <tr>
+        <th>Subject Code</th>
+        <th>Subjects Appeared in First Semester Examination</th>
+        <th>Credit Hour</th>
+        <th>Grade Point</th>
+        <th>Grade</th>
+        <th>Remarks</th>
+      </tr>
+      </thead>
+      <tbody *ngFor="let item of certificate.marks">
+      <tr>
+        <td>{{ item.courseId}}</td>
+        <td>{{ item.courseName}}</td>
+        <td>{{ item.creditHours}}</td>
+        <td>{{ getGrade(item.obtainedMarks).gradePoint }}</td>
+        <td>{{ getGrade(item.obtainedMarks).letter }}</td>
+        <td>{{ getGrade(item.obtainedMarks).remark }}</td>
+
+      </tr>
+      </tbody>
+    </table>
+
+    <div class="gpa-display">
+      <h3>Grade Point Average</h3>
+      <div class="gpa-value">{{getGPA}}</div>
+    </div>
+    <div class="row align-items-start custom-details-row">
+      <div class="extra-details col-9">
+        <h3><i class="fas fa-info-circle"></i> Extra Details</h3>
+        <ol>
+          <li><b>Credit Hours:</b> One credit hour is equivalent to 15 teaching hours.</li>
+          <li><b>NG (Not Graded):</b> Grade not submitted or student absent in the examination.</li>
+          <li><b>AB (Absent):</b> The student did not appear for the examination in the specified course.</li>
+          <li><b>I (Incomplete):</b> Course work not completed; must be fulfilled within the prescribed time frame.</li>
+          <li>The minimum <b>Cumulative Grade Point Average (CGPA)</b> required for graduation is 2.00.</li>
+          <li>For the purpose of degree evaluation, only courses with completed grades are counted towards CGPA.</li>
+        </ol>
+      </div>
+
+      <div class="qr-code col-3 text-center m-auto">
+        <div class="qr-placeholder">
+          <qrcode [qrdata]="certificate.certificateHash" [width]="185" [errorCorrectionLevel]="'M'"></qrcode>
+        </div>
+        <p class="verified-text pt-4">Verified By VerifyChain</p>
+        <p class="issue-date  border-primary-subtle text-center">{{ certificate.issuedAt | date:'mediumDate' }}<br>Date of Issue</p>
+      </div>
+    </div>
+
+
+    <div class="footer-container">
+      <div class="signatures">
+
+        <div class="signature">
+          <img ngSrc="assets/signature/OBJECTS-1.jpg" alt="Prepared By" class="signature-img" height="37" width="94">
+          <p>Prepared By</p>
+        </div>
+
+        <div class="signature">
+          <img ngSrc="assets/signature/OBJECTS-2.jpg" alt="Checked By" class="signature-img" height="56" width="68">
+          <p>Checked By</p>
+        </div>
+
+        <div class="signature">
+          <img ngSrc="assets/signature/Vector.jpg" alt="Chief of Records Div." class="signature-img" height="37"
+               width="94">
+          <p>Chief of Records Div.</p>
+        </div>
+
+        <div class="signature">
+          <img ngSrc="assets/signature/OBJECTS.jpg" alt="Controller of Examinations" class="signature-img" height="37"
+               width="72">
+          <p>Controller of Examinations</p>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="seal">
+    OFFICIAL SEAL
+  </div>
+</div>
+</div>

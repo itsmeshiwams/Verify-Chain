@@ -1,0 +1,163 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 class="dialog-title">
+      <span class="material-icons">apartment</span>
+      {{ isEdit ? 'Update Institution Details' : 'Add Institution Details' }}
+    </h2>
+  </div>
+
+  <form [formGroup]="institutionForm" (ngSubmit)="onSave()">
+    <div class="dialog-content">
+
+      <!-- Name -->
+      <div class="form-group">
+        <label class="form-label">Institution Name</label>
+        <div class="input-container">
+          <input
+            type="text"
+            class="form-input"
+            formControlName="name"
+            placeholder="Enter institution name"
+            autocomplete="off"
+            [ngClass]="{
+              error: institutionForm.controls['name'].invalid && institutionForm.controls['name'].touched
+            }"
+          />
+        </div>
+        <div
+          class="error-message"
+          *ngIf="institutionForm.controls['name'].invalid && institutionForm.controls['name'].touched"
+        >
+          <span class="material-icons">error_outline</span>
+          Name is required (max 200 chars)
+        </div>
+      </div>
+
+      <!-- Short Code -->
+      <div class="row">
+        <!-- Short Code -->
+        <div class="form-group col-6">
+          <label class="form-label">Short Code</label>
+          <div class="input-container">
+            <input
+              type="text"
+              class="form-input"
+              formControlName="shortCode"
+              placeholder="Enter short code"
+              autocomplete="off"
+              [ngClass]="{
+          error: institutionForm.controls['shortCode'].invalid && institutionForm.controls['shortCode'].touched
+        }"
+            />
+          </div>
+          <div
+            class="error-message"
+            *ngIf="institutionForm.controls['shortCode'].invalid && institutionForm.controls['shortCode'].touched"
+          >
+            <span class="material-icons">error_outline</span>
+            Short code is required (max 20 chars)
+          </div>
+        </div>
+
+        <!-- Institution Type -->
+        <div class="form-group col-6">
+          <label class="form-label">Institution Type</label>
+          <div class="input-container">
+            <select
+              class="form-input"
+              formControlName="type"
+              [ngClass]="{
+          error: institutionForm.controls['type'].invalid && institutionForm.controls['type'].touched
+        }"
+            >
+              <option value="" disabled>Select type</option>
+              <option *ngFor="let t of institutionTypes" [ngValue]=t.id>{{ t.name }}</option>
+            </select>
+          </div>
+          <div
+            class="error-message"
+            *ngIf="institutionForm.controls['type'].invalid && institutionForm.controls['type'].touched"
+          >
+            <span class="material-icons">error_outline</span>
+            Type is required
+          </div>
+        </div>
+      </div>
+
+
+      <div class="row g-3">
+
+        <div class="col-8">
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <input
+              type="text"
+              class="form-input"
+              formControlName="country"
+              placeholder="Enter country"
+              autocomplete="off"
+              [ngClass]="{
+          'is-invalid': institutionForm.controls['country'].invalid && institutionForm.controls['country'].touched
+        }"
+            />
+            <div
+              class="invalid-feedback"
+              *ngIf="institutionForm.controls['country'].invalid && institutionForm.controls['country'].touched"
+            >
+              Max 100 chars allowed
+            </div>
+          </div>
+        </div>
+
+        <div class="col-4">
+          <div class="form-group">
+            <label class="form-label d-block">&nbsp;</label> <!-- empty label for alignment -->
+
+              <mat-slide-toggle
+                formControlName="isVerified"
+                color="primary"
+                class=" p-2"
+                style="width: 100%;"
+              >
+                Verified
+              </mat-slide-toggle>
+
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Institution Address</label>
+        <div class="input-container">
+          <input
+            type="text"
+            class="form-input"
+            formControlName="address"
+            placeholder="Enter institution address"
+            autocomplete="off"
+            [ngClass]="{
+              error: institutionForm.controls['address'].invalid && institutionForm.controls['address'].touched
+            }"
+          />
+        </div>
+        <div
+          class="error-message"
+          *ngIf="institutionForm.controls['address'].invalid && institutionForm.controls['address'].touched"
+        >
+          <span class="material-icons">error_outline</span>
+          Name is required (max 200 chars)
+        </div>
+      </div>
+
+
+    </div>
+
+    <!-- Actions -->
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-cancel" (click)="onCancel()">Cancel</button>
+      <button type="submit" class="btn btn-save" [disabled]="institutionForm.invalid">
+        <span class="material-icons">save</span>
+        Save
+      </button>
+    </div>
+  </form>
+</div>

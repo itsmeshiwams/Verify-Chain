@@ -1,0 +1,173 @@
+::ng-deep .mat-dialog-container {
+  padding: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 32px rgba(40, 80, 140, 0.12), 0 1.5px 8px rgba(0, 0, 0, 0.08);
+  min-width: 380px;
+  max-width: 96vw;
+}
+
+.dialog-container {
+  padding: 0 0 16px 0;
+  background: #fff;
+  border-radius: 16px;
+  font-family: 'Inter', 'Roboto', Arial, sans-serif;
+}
+
+.dialog-header {
+  padding: 24px 24px 12px 24px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  background: #fafbfc;
+  border-bottom: 1px solid #e6e8ef;
+  display: flex;
+  align-items: center;
+}
+
+.dialog-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0;
+  color: #253858;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dialog-title .material-icons {
+  font-size: 1.6rem;
+  color: #1976d2;
+}
+
+.dialog-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #42526e;
+  margin-bottom: 4px;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1.3px solid #dde3ea;
+  border-radius: 8px;
+  background: #f7f9fa;
+  color: #23272f;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus {
+  border-color: #1976d2;
+  background: #fff;
+  box-shadow: 0 0 0 2px #e3f0fd;
+}
+
+.form-input.error {
+  border-color: #e53935;
+  background: #fff;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #1976d2;
+  margin-right: 8px;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  color: #e53935;
+  font-size: 0.96rem;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.error-message .material-icons {
+  font-size: 1.1rem;
+  vertical-align: middle;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px 0 24px;
+  border-top: 1px solid #e6e8ef;
+  background: #fafbfc;
+  border-bottom-right-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+
+.btn {
+  padding: 8px 22px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn.btn-cancel {
+  background: #f3f4f8;
+  color: #556080;
+}
+
+.btn.btn-cancel:hover {
+  background: #e6e8ef;
+  color: #22314f;
+}
+
+.btn.btn-save {
+  background: #1976d2;
+  color: #fff;
+}
+
+.btn.btn-save:disabled {
+  background: #dde3ea;
+  color: #8ea0bf;
+  cursor: not-allowed;
+}
+
+.btn.btn-save:hover:not(:disabled) {
+  background: #1765b1;
+}
+
+@media (max-width: 600px) {
+  ::ng-deep .mat-dialog-container {
+    min-width: 90vw;
+    padding: 0;
+  }
+
+  .dialog-content, .dialog-header, .dialog-actions {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+

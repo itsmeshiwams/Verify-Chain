@@ -1,0 +1,21 @@
+<div class="courses-container">
+  <div class="header bg-white">
+    <h2>Institutions</h2>
+    <button class="add-btn" (click)="createInstitution()">
+      <i class="bi bi-plus-lg"></i> Add Institution
+    </button>
+  </div>
+
+  <ag-grid-angular
+    #agGrid
+    class="ag-theme-alpine"
+    [rowData]="institutions"
+    [columnDefs]="columnDefs"
+    [defaultColDef]="defaultColDef"
+    [gridOptions]="gridOptions"
+    (cellClicked)="onCellClicked($event)"
+    [rowHeight]="60"
+    [domLayout]="'autoHeight'"
+  >
+  </ag-grid-angular>
+</div>

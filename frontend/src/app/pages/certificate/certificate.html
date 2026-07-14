@@ -1,0 +1,20 @@
+<div class="courses-container">
+  <div class="header bg-white">
+    <h2>Certificates</h2>
+    <button class="add-btn" [routerLink]="['/dashboard', 'certificate', 'add']" >
+      <i class="bi bi-plus-lg"></i> Add Certificate
+    </button>
+  </div>
+
+
+  <div class="container mx-auto p-6">
+    <div class="row">
+      <div *ngFor="let cert of data" class="col-md-6 mb-4">
+        <app-certificate-card [certificate]="cert"></app-certificate-card>
+      </div>
+    </div>
+  </div>
+
+
+
+</div>

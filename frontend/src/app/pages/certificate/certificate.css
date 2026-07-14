@@ -1,0 +1,29 @@
+.courses-container {
+  padding: 20px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  gap: 5px;
+}
+
+.add-btn:hover {
+  background-color: #125aa2;
+}
+

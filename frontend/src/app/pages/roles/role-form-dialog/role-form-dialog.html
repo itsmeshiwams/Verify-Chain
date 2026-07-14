@@ -1,0 +1,45 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 class="dialog-title">
+      <span class="material-icons">badge</span>
+      {{ isEdit ? 'Edit Role' : 'Create Role' }}
+    </h2>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSave()">
+    <div class="dialog-content">
+      <div class="form-group">
+        <label class="form-label">Role name</label>
+        <div class="input-container">
+          <input
+            type="text"
+            class="form-input"
+            formControlName="name"
+            placeholder="Enter role name"
+            autocomplete="off"
+            [ngClass]="{
+              error: form.controls['name'].invalid && form.controls['name'].touched
+            }"
+          />
+        </div>
+        <div
+          class="error-message"
+          *ngIf="form.controls['name'].invalid && form.controls['name'].touched"
+        >
+          <span class="material-icons">error_outline</span>
+          Name is required (max 80 chars)
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-cancel" (click)="onCancel()">
+        Cancel
+      </button>
+      <button type="submit" class="btn btn-save" [disabled]="form.invalid">
+        <span class="material-icons">save</span>
+        Save
+      </button>
+    </div>
+  </form>
+</div>
